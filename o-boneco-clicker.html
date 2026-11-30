@@ -66,13 +66,15 @@ nav button.on{background:var(--ac);color:#fff}
 #msg{font-size:1.3rem;min-height:3.5em;margin:14px 0;max-width:420px}
 #fin{font-size:1.6rem;font-weight:bold;opacity:0;transition:opacity 2s}
 #ov button{margin-top:16px;font:inherit;padding:10px 18px;border:0;border-radius:8px;display:none;cursor:pointer}
+#nm{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);flex:1;min-width:0}
+.rw{display:flex;justify-content:space-between;gap:8px;background:var(--card);border-radius:10px;padding:8px 12px;margin:5px 0;text-align:left}.rw.me{outline:2px solid var(--ac)}.rw span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style></head><body><main>
 <h1>🐴 O boneco clicker</h1>
 <div class="stats"><div><b id="cl">0</b>clicks</div><div><b id="ps">0</b>por segundo</div><div><b id="mu">x1</b>multi</div></div>
 <div class="bar"><i id="pb"></i></div><small id="pt">Meta: 100.000 clicks</small>
 <div id="stage"></div>
-<nav><button id="t1" class="on">Tienda</button><button id="t2">Skins 🔒</button></nav>
-<div id="shop"></div><div id="skins" style="display:none"></div>
+<nav><button id="t1" class="on">Tienda</button><button id="t2">Skins 🔒</button><button id="t3">🏆 Ranking</button></nav>
+<div id="shop"></div><div id="skins" style="display:none"></div><div id="rank" style="display:none"></div>
 </main>
 <div id="ov"><div class="stg" id="os"></div><div id="msg"></div><div id="fin">Enzo vm</div><button id="ok">Continuar</button></div>
 <script>
@@ -131,9 +133,10 @@ $("skins").innerHTML=[["n","🐴 Caballo normal"],["b","🪆 O boneco"]].map(fun
 drawBack();try{localStorage.setItem("enzovm",JSON.stringify(S))}catch(e){}}
 $("shop").onpointerdown=function(e){var i=e.target.dataset.i;if(i==null)return;i=+i;var c=cost(i);if(S.coins>=c){S.coins-=c;S.own[i]++;render()}};
 $("skins").onpointerdown=function(e){var k=e.target.dataset.k;if(k){S.skin=k;render()}};
-function tab(a){$("shop").style.display=a?"":"none";$("skins").style.display=a?"none":"";$("t1").className=a?"on":"";$("t2").className=a?"":"on"}
-$("t1").onclick=function(){tab(1)};
-$("t2").onclick=function(){if(S.big)tab(0);else alert("Se desbloquea al llegar a 100.000 clicks")};
+function tab(n){["shop","skins","rank"].forEach(function(id,i){$(id).style.display=i==n?"":"none";$("t"+(i+1)).className=i==n?"on":""});if(n==2){lbInit();renderRank()}}
+$("t1").onclick=function(){tab(0)};
+$("t2").onclick=function(){if(S.big)tab(1);else alert("Se desbloquea al llegar a 100.000 clicks")};
+$("t3").onclick=function(){tab(2)};
 setInterval(function(){var p=per();if(p>0){add(p/10);render()}},100);
 function finale(){S.big=true;var ov=$("ov");$("os").innerHTML='<div class="h cry" id="eh">'+HT+'</div><div class="h mare" id="mh" style="margin-left:-40px;opacity:0;transition:opacity 2s">'+HT.replace(/<i class="tear".*$/,"")+'</div>';
 $("msg").textContent="Enzo ha llegado a 100.000 clicks...";$("fin").style.opacity=0;$("ok").style.display="none";ov.className="on";
@@ -145,4 +148,30 @@ setTimeout(function(){$("ok").style.display="inline-block"},12500);
 render()}
 $("ok").onclick=function(){$("ov").className="";alert("¡Multiplicador x2 y skins desbloqueados! Prueba la skin O boneco.")};
 render();
+/* ===== CLASIFICACIÓN ===== */
+var LB={id:'',name:'',db:null,rows:[],err:0,last:-1,started:0};
+try{LB.id=localStorage.getItem("bcId")||"";if(!LB.id){LB.id="p"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("bcId",LB.id)}LB.name=localStorage.getItem("bcName")||""}catch(e){LB.id=LB.id||"p"+Math.random().toString(36).slice(2)}
+$("rank").innerHTML='<div class="item" style="flex-wrap:wrap"><input id="nm" maxlength="16" placeholder="Tu nombre (2-16 letras)"><button id="sv">Guardar nombre</button></div><small id="rs"></small><div id="rl"></div>';
+$("nm").value=LB.name;
+function lbInit(){if(LB.started)return;LB.started=1;
+function ld(u,cb){var s=document.createElement("script");s.src=u;s.onload=cb;s.onerror=function(){LB.err=1;renderRank()};document.head.appendChild(s)}
+ld("https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js",function(){ld("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js",function(){ld("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js",function(){try{
+var app=firebase.apps.length?firebase.app():firebase.initializeApp({apiKey:"AIzaSyCyKZLCvvj6rW8VktyLjF53Smc7o9Q4LbY",authDomain:"miguelasgo-games.firebaseapp.com",projectId:"miguelasgo-games",storageBucket:"miguelasgo-games.firebasestorage.app",messagingSenderId:"17704257603",appId:"1:17704257603:web:544bc481254462d2846cf6"});
+LB.db=firebase.firestore();
+LB.db.collection("bonecoClicker").orderBy("clicks","desc").limit(10).onSnapshot(function(s){LB.err=0;LB.rows=s.docs.map(function(d){var x=d.data();return{id:d.id,name:String(x.name||"?"),clicks:Number(x.clicks)||0}});renderRank()},function(){LB.err=1;renderRank()});
+firebase.auth().onAuthStateChanged(function(u){LB.user=u;if(u){LB.id=u.uid;if(!LB.name&&u.displayName){LB.name=u.displayName.replace(/[<>&"']/g,"").trim().slice(0,16);$("nm").value=LB.name}lbPush(true)}renderRank()})}catch(e){LB.err=1;renderRank()}})})})}
+function lbPush(f){if(!LB.name||!LB.db||!LB.user||LB.err)return;var c=Math.floor(S.clicks);if(!f&&c===LB.last)return;LB.last=c;
+LB.db.collection("bonecoClicker").doc(LB.id).set({name:LB.name,clicks:c,updated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){LB.err=1;renderRank()})}
+function renderRank(){var on=LB.db&&!LB.err,rows=on?LB.rows.slice():[],i,me=Math.floor(S.clicks);
+if(!on&&LB.name)rows=[{id:LB.id,name:LB.name,clicks:me}];
+$("rs").textContent=!LB.name?"Escribe tu nombre para entrar en la clasificación":on?(LB.user?"🌍 Clasificación online · tus clicks se guardan solos":"🔒 Inicia sesión en MIGUELASGO GAMES para que tus clicks entren en la clasificación"):"📴 Modo local: solo se ve tu puntuación (sin conexión al ranking online)";
+var box=$("rl");box.innerHTML="";var med=["🥇","🥈","🥉"],inTop=false;
+rows.forEach(function(r,k){var mine=r.id===LB.id;if(mine){inTop=true;if(on)r.clicks=Math.max(r.clicks,me)}var d=document.createElement("div");d.className="rw"+(mine?" me":"");var a=document.createElement("span"),b=document.createElement("b");a.textContent=(med[k]||(k+1)+".")+" "+r.name;b.textContent=fmt(r.clicks);d.appendChild(a);d.appendChild(b);box.appendChild(d)});
+if(on&&!inTop&&LB.name){var d=document.createElement("div");d.className="rw me";d.innerHTML="<span></span><b></b>";d.firstChild.textContent="Tú: "+LB.name;d.lastChild.textContent=fmt(me);box.appendChild(d)}
+if(!rows.length&&!LB.name){box.textContent=""}}
+$("sv").onclick=function(){var v=$("nm").value.replace(/[<>&"']/g,"").trim().slice(0,16);if(v.length<2){alert("El nombre debe tener entre 2 y 16 letras");return}
+LB.name=v;$("nm").value=v;try{localStorage.setItem("bcName",v)}catch(e){}lbInit();lbPush(true);renderRank()};
+setInterval(function(){lbPush();if($("rank").style.display!=="none")renderRank()},10000);
+document.addEventListener("visibilitychange",function(){if(document.hidden)lbPush(true)});
+if(LB.name)lbInit();
 </script></body></html>
