@@ -75,8 +75,9 @@ var MS=[100,1000,10000];
 var CIN={100:{t:"Capítulo 1 · El renacuajo",s:[["🥚","Había una vez, en una charca olvidada, un huevo diminuto que nadie esperaba."],["🐟","De él nació un renacuajo curioso, que nadaba a todas partes sin saber adónde iba."],["🐸","Un día dio su primer salto fuera del agua. Y ya nunca pudo parar."]]},
 1000:{t:"Capítulo 2 · La charca despierta",s:[["🌧️","Llegó la lluvia, y la charca se llenó de vida."],["🪷","Los nenúfares florecieron y las moscas empezaron a zumbar a su alrededor."],["🐸🐸","Otras ranas oyeron sus croares y se acercaron, una a una. Ya no estaba solo."]]},
 10000:{t:"Capítulo 3 · La rana legendaria",s:[["🌙","Una noche, el viejo sapo del pantano le habló de la Laguna Dorada, escondida más allá de los juncos."],["✨","Dicen que solo llega quien salta diez mil veces sin rendirse."],["👑","Y la rana lo logró. Desde entonces cada salto vale el doble y la leyenda tiene pieles nuevas. FIN... por ahora."]]}};
+// Partida reiniciada: empieza desde cero y sustituye el guardado anterior.
 var S={clicks:0,coins:0,own:[0,0,0,0],big:false,skin:"n",seen:[]};
-try{var sv=JSON.parse(localStorage.getItem("raclicker"));if(sv){S=sv;S.seen=S.seen||[]}}catch(e){}
+try{localStorage.removeItem("raclicker")}catch(e){}
 var $=function(i){return document.getElementById(i)};
 $("stage").innerHTML='<div id="bk"></div><div class="fr" id="frog">'+FR+'</div>';
 /* sonido: croar sintetizado */
