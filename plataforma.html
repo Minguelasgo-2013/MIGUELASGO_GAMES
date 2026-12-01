@@ -724,7 +724,7 @@ footer{background:linear-gradient(180deg,rgba(7,13,27,.65),rgba(3,7,16,.96));bor
 
 <div class="news-carousel fade-in">
 <div class="news-track" id="newsTrack">
-<div class="news-slide"><div class="news-icon">🐴</div><div class="news-content"><h3>🆕 Nuevo juego: O boneco clicker</h3><p>Haz clic con Enzo v.m, compra yeguas y establos, llega a 100.000 clicks y descubre su secreto.</p><p style="margin-top:12px"><button class="welcome-btn" style="padding:10px 26px;font-size:1em" onclick="launchGame(GAMES.find(function(x){return x.file;}),event)">JUGAR AHORA</button></p></div></div>
+<div class="news-slide"><div class="news-icon">🐴</div><div class="news-content"><h3>🆕 Nuevo juego: O cabalo clicker</h3><p>Haz clic con tu caballo, compra yeguas y establos, llega a 100.000 clicks y desbloquea el multiplicador x2 y nuevas skins.</p><p style="margin-top:12px"><button class="welcome-btn" style="padding:10px 26px;font-size:1em" onclick="launchGame(GAMES.find(function(x){return x.file;}),event)">JUGAR AHORA</button></p></div></div>
 <div class="news-slide"><div class="news-icon">🤖</div><div class="news-content"><h3>Mini IA Asistente</h3><p>Pregunta al chatbot recomendaciones personalizadas.</p></div></div>
 <div class="news-slide"><div class="news-icon">🏆</div><div class="news-content"><h3>Rankings por Juego</h3><p>Top 10 en cada juego: compite con otros jugadores.</p></div></div>
 <div class="news-slide"><div class="news-icon">⚔️</div><div class="news-content"><h3>Torneos Semanales</h3><p>Gana puntos y premios en torneos exclusivos.</p></div></div>
@@ -974,7 +974,7 @@ var GAMES=[
     {name:'WOOD vs BOX',folder:'WoodvsBox',icon:'🏹',cat:'Arcade',grad:8,desc:'Destruye cajas, defiende tu posición y mejora tu arsenal'},
     {name:'STREET RACER 3D',folder:'StreetRacer3D',icon:'🏎️',cat:'Carreras',grad:5,desc:'Carreras callejeras en 3D a toda velocidad'},
     {name:'TOWER DEFENSE OVERDRIVE',folder:'TowerDefense',icon:'🗼',cat:'Estrategia',grad:2,desc:'Defiende tu base con torres en varios mapas y dificultades'},
-    {name:'O boneco clicker',folder:'o-boneco-clicker',file:'o-boneco-clicker.html',icon:'🐴',cat:'Estrategia',grad:4,desc:'Haz clic con Enzo v.m, compra yeguas y establos y descubre su secreto',isNew:true},
+    {name:'O cabalo clicker',folder:'o-boneco-clicker',file:'o-boneco-clicker.html',icon:'🐴',cat:'Estrategia',grad:4,desc:'Haz clic con tu caballo, compra yeguas y establos y sube en la clasificación',isNew:true},
 ];
 /* El número de juegos se calcula solo a partir de GAMES */
 (function(){var n=GAMES.length,a=document.getElementById('featGames'),b=document.getElementById('catSub');if(a)a.textContent=n+' Juegos';if(b)b.textContent='Explora nuestros '+n+' juegos';})();
@@ -1421,7 +1421,7 @@ function sendConfetti(){
 
 /* ============ NOTIFICACIONES FIRESTORE ============ */
 var notifUnsub=null;
-var LOCAL_NOTIFS=[{id:'o-boneco-clicker',text:'🆕 NUEVO: ¡Ya puedes jugar a O boneco clicker!',folder:'o-boneco-clicker'}];
+var LOCAL_NOTIFS=[{id:'o-boneco-clicker',text:'🆕 NUEVO: ¡Ya puedes jugar a O cabalo clicker!',folder:'o-boneco-clicker'}];
 function refreshBadge(){var b=document.getElementById('notifBadge'),c=document.querySelectorAll('#notifList .notif-item.unread').length;b.textContent=c;b.style.display=c>0?'flex':'none';}
 function addLocalNotifs(list){
     var seen=[];try{seen=JSON.parse(localStorage.getItem('mg_seen_notifs')||'[]');}catch(e){}
