@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>O boneco clicker</title>
+<title>O cabalo clicker</title>
 <style>
 :root{--bg:#e9f3dc;--card:#fff;--tx:#2b2b2b;--ac:#6b4423;--mu:#777;--ln:#ddd;--hc:#a0642d;--mn:#3b2314;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c2417;--card:#2a3322;--tx:#eee;--ln:#444;--mu:#aaa}}
@@ -69,19 +69,18 @@ nav button.on{background:var(--ac);color:#fff}
 #nm{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);flex:1;min-width:0}
 .rw{display:flex;justify-content:space-between;gap:8px;background:var(--card);border-radius:10px;padding:8px 12px;margin:5px 0;text-align:left}.rw.me{outline:2px solid var(--ac)}.rw span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style></head><body><main>
-<h1>🐴 O boneco clicker</h1>
+<h1>🐴 O cabalo clicker</h1>
 <div class="stats"><div><b id="cl">0</b>clicks</div><div><b id="ps">0</b>por segundo</div><div><b id="mu">x1</b>multi</div></div>
 <div class="bar"><i id="pb"></i></div><small id="pt">Meta: 100.000 clicks</small>
 <div id="stage"></div>
 <nav><button id="t1" class="on">Tienda</button><button id="t2">Skins 🔒</button><button id="t3">🏆 Ranking</button></nav>
 <div id="shop"></div><div id="skins" style="display:none"></div><div id="rank" style="display:none"></div>
 </main>
-<div id="ov"><div class="stg" id="os"></div><div id="msg"></div><div id="fin">Enzo vm</div><button id="ok">Continuar</button></div>
 <script>
 var HT='<div class="ea"></div><div class="nk"></div><div class="hd"></div><div class="ey"></div><div class="mn"></div><div class="tl"></div><div class="bd"></div><div class="lg l2"></div><div class="lg l4"></div><div class="lg l1"></div><div class="lg l3"></div><i class="tear" style="left:174px;top:38px"></i><i class="tear" style="left:182px;top:42px;animation-delay:.3s"></i>';
 var IT=[{n:"🐎 Yegua",c:50,p:1},{n:"🏠 Establo",c:500,p:8},{n:"🌾 Yeguada",c:5000,p:60},{n:"🏰 Haras",c:50000,p:500}];
 var S={clicks:0,coins:0,own:[0,0,0,0],big:false,skin:"n"};
-try{var s=JSON.parse(localStorage.getItem("enzovm"));if(s)S=s}catch(e){}
+try{var s=JSON.parse((localStorage.getItem("ocabaloo")||localStorage.getItem("enzovm")));if(s)S=s}catch(e){}
 var $=function(i){return document.getElementById(i)};
 $("stage").innerHTML='<div id="bk"></div><div class="h main" id="horse">'+HT+'</div>';
 var A=null;
@@ -130,7 +129,7 @@ $("t2").textContent=S.big?"Skins":"Skins 🔒";
 var h="";IT.forEach(function(it,i){h+='<div class="item"><span>'+it.n+' ×'+S.own[i]+'<br><small>+'+it.p+'/s · cuesta '+fmt(cost(i))+'</small></span><button data-i="'+i+'" '+(S.coins<cost(i)?"disabled":"")+'>Comprar</button></div>'});
 if(h!==window.shk){window.shk=h;$("shop").innerHTML=h}
 $("skins").innerHTML=[["n","🐴 Caballo normal"],["b","🪆 O boneco"]].map(function(k){return '<div class="item"><span>'+k[1]+'</span><button data-k="'+k[0]+'" '+(S.skin==k[0]?"disabled":"")+'>'+(S.skin==k[0]?"Puesta":"Usar")+'</button></div>'}).join("");
-drawBack();try{localStorage.setItem("enzovm",JSON.stringify(S))}catch(e){}}
+drawBack();try{localStorage.setItem("ocabaloo",JSON.stringify(S))}catch(e){}}
 $("shop").onpointerdown=function(e){var i=e.target.dataset.i;if(i==null)return;i=+i;var c=cost(i);if(S.coins>=c){S.coins-=c;S.own[i]++;render()}};
 $("skins").onpointerdown=function(e){var k=e.target.dataset.k;if(k){S.skin=k;render()}};
 function tab(n){["shop","skins","rank"].forEach(function(id,i){$(id).style.display=i==n?"":"none";$("t"+(i+1)).className=i==n?"on":""});if(n==2){lbInit();renderRank()}}
@@ -138,15 +137,7 @@ $("t1").onclick=function(){tab(0)};
 $("t2").onclick=function(){if(S.big)tab(1);else alert("Se desbloquea al llegar a 100.000 clicks")};
 $("t3").onclick=function(){tab(2)};
 setInterval(function(){var p=per();if(p>0){add(p/10);render()}},100);
-function finale(){S.big=true;var ov=$("ov");$("os").innerHTML='<div class="h cry" id="eh">'+HT+'</div><div class="h mare" id="mh" style="margin-left:-40px;opacity:0;transition:opacity 2s">'+HT.replace(/<i class="tear".*$/,"")+'</div>';
-$("msg").textContent="Enzo ha llegado a 100.000 clicks...";$("fin").style.opacity=0;$("ok").style.display="none";ov.className="on";
-$("eh").classList.remove("cry");
-setTimeout(function(){$("mh").style.opacity=1;$("msg").textContent="¡Enzo ha encontrado a su yegua!";neighWAV()},2500);
-setTimeout(function(){$("msg").textContent="solo eras o boneco de probas e q o cabalo se poña a chorar";$("eh").classList.add("cry");$("mh").style.opacity=0},6500);
-setTimeout(function(){$("fin").style.opacity=1},10500);
-setTimeout(function(){$("ok").style.display="inline-block"},12500);
-render()}
-$("ok").onclick=function(){$("ov").className="";alert("¡Multiplicador x2 y skins desbloqueados! Prueba la skin O boneco.")};
+function finale(){S.big=true;neighWAV();var t=document.createElement("div");t.textContent="🎉 ¡100.000 clicks! Multiplicador x2 y skins desbloqueados";t.style.cssText="position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ac);color:#fff;padding:12px 18px;border-radius:12px;z-index:9;max-width:90%";document.body.appendChild(t);setTimeout(function(){t.remove()},4000);render()}
 render();
 /* ===== CLASIFICACIÓN ===== */
 var LB={id:'',name:'',db:null,rows:[],err:0,last:-1,started:0};
