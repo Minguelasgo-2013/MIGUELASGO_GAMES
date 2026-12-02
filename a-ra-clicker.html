@@ -41,7 +41,7 @@ small{color:var(--mu)}
 .lp::after{content:"";position:absolute;right:10px;top:-6px;width:12px;height:12px;border-radius:50%;background:#ff8ac0}
 .rd{position:absolute;width:5px;height:64px;background:#4f7a2a}
 .rd::before{content:"";position:absolute;left:-3px;top:-14px;width:11px;height:24px;border-radius:6px;background:#6b4423}
-.tr{position:absolute;font-size:54px;line-height:1}
+.tr{position:absolute;width:44px;height:64px}.tr::before{content:"";position:absolute;left:18px;bottom:0;width:8px;height:26px;background:#6b4423}.tr::after{content:"";position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:#2e7d32;box-shadow:inset -6px -6px 0 #1f5d26}
 .pop{position:absolute;font-weight:bold;pointer-events:none;animation:up .8s forwards;color:#fff;text-shadow:0 1px 2px #000;z-index:3}
 @keyframes up{to{transform:translateY(-70px);opacity:0}}
 nav{display:flex;gap:6px;justify-content:center;margin:12px 0 8px}
@@ -55,29 +55,76 @@ nav button.on{background:var(--ac);color:#fff}
 #ov{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,#1f4d33,#06140c);color:#fff;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px;z-index:9}
 #ov.on{display:flex}
 #ct{opacity:.8;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem}
-#sc{font-size:96px;margin:18px;animation:pop .8s}
+#sc{position:relative;width:260px;height:180px;margin:10px auto 14px;animation:pop .8s}
 @keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 #tx{font-size:1.25rem;min-height:5em;max-width:440px;line-height:1.4}
 #nx{margin-top:14px;font:inherit;padding:10px 20px;border:0;border-radius:10px;background:#7bd88f;color:#06140c;cursor:pointer}
+.wt{position:absolute;left:0;right:0;bottom:0;height:46px;border-radius:50%;background:#3aa0d8;opacity:.8}
+.pad{position:absolute;width:90px;height:26px;border-radius:50%;background:#2f9a3f;border:2px solid #1f6b2b}
+.egg{position:absolute;left:95px;top:40px;width:70px;height:92px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 30% 35%,#6aa84f 0 5px,transparent 6px),radial-gradient(circle at 65% 55%,#6aa84f 0 6px,transparent 7px),#f4f1dc;box-shadow:inset -8px -8px 0 #ddd8b8;animation:wob 1.2s infinite alternate}
+@keyframes wob{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.tp{position:absolute;left:100px;top:70px;width:56px;height:46px;border-radius:50%;background:#2c4a2f;animation:sw 2s infinite alternate ease-in-out}
+.tp::before{content:"";position:absolute;left:-46px;top:14px;width:52px;height:18px;background:#2c4a2f;clip-path:polygon(0 50%,100% 0,100% 100%)}
+.tp::after{content:"";position:absolute;left:34px;top:10px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 65% 50%,#000 0 3px,#fff 4px)}
+@keyframes sw{from{transform:translateX(-34px)}to{transform:translateX(34px)}}
+.cl{position:absolute;background:#9aa7b4;border-radius:50%}
+.dr{position:absolute;top:62px;width:4px;height:14px;border-radius:50%;background:#7cc4ff;animation:rn .9s infinite linear}
+@keyframes rn{from{transform:translateY(0);opacity:1}to{transform:translateY(100px);opacity:0}}
+.fw{position:absolute;width:16px;height:16px;border-radius:50%;background:#ff8ac0;box-shadow:0 0 0 3px #ffc4e0}
+.fy{position:absolute;width:7px;height:7px;border-radius:50%;background:#222;animation:bz 2s infinite}
+.fy::before{content:"";position:absolute;left:-3px;top:-6px;width:12px;height:6px;border-radius:50%;background:#fffc}
+@keyframes bz{25%{transform:translate(14px,-10px)}50%{transform:translate(-8px,-18px)}75%{transform:translate(10px,6px)}}
+.mo{position:absolute;left:170px;top:4px;width:64px;height:64px;border-radius:50%;box-shadow:inset -16px -6px 0 0 #fff6c8,0 0 24px #fff6c840}
+.st{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;animation:tw 1.4s infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.gl{position:absolute;left:70px;top:10px;width:120px;height:120px;border-radius:50%;background:radial-gradient(#ffe27a,#ffe27a00 70%);animation:pu 1.6s infinite alternate}
+@keyframes pu{to{transform:scale(1.3)}}
+.sr{position:absolute;background:#ffd54a;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);animation:sp 3s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cw{position:absolute;left:100px;top:74px;width:60px;height:38px;background:#ffd54a;clip-path:polygon(0 100%,0 30%,25% 60%,50% 0,75% 60%,100% 30%,100% 100%);animation:hop 1.2s infinite}
+.ic{display:inline-block;vertical-align:-3px;width:18px;height:18px;margin-right:2px}
+.i0{height:10px;margin-top:4px;border-radius:50%;background:#2f9a3f;border:2px solid #1f6b2b}
+.i1{border-radius:50%;background:radial-gradient(circle at 28% 30%,#fff 0 3px,transparent 4px),radial-gradient(circle at 72% 30%,#fff 0 3px,transparent 4px),#4caf50}
+.i2{width:5px;background:#6b4423;border-radius:3px;margin:0 6px}
+.i3{border-radius:50%;background:#2e7d32;box-shadow:inset -3px -3px 0 #1f5d26}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+#opts{display:none;flex-direction:column;gap:8px;margin-top:12px;max-width:440px;width:100%}
+#opts button{font:inherit;padding:10px 16px;border:0;border-radius:10px;background:#7bd88f;color:#06140c;cursor:pointer}
+.cl.d{background:#59626e}
+.tt{position:absolute;bottom:20px;width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:90px solid #10301c}
+.ff{position:absolute;width:6px;height:6px;border-radius:50%;background:#e8ff6a;box-shadow:0 0 8px #e8ff6a;animation:bz 2.2s infinite}
+.bo{position:absolute;left:120px;top:40px;width:30px;height:70px;background:#fff36a;clip-path:polygon(60% 0,0 55%,40% 55%,20% 100%,100% 40%,55% 40%);animation:fl 1.2s infinite}
+@keyframes fl{0%,60%{opacity:0}65%{opacity:1}70%{opacity:0}75%,80%{opacity:1}100%{opacity:0}}
+.lg{position:absolute;left:0;bottom:8px;width:170px;height:20px;border-radius:10px;background:#6b4423;transform:rotate(-8deg)}
+.hw{position:absolute;width:20px;height:20px;animation:hf 2s infinite}
+.ht{display:block;position:relative;width:20px;height:20px;background:#ff5d8f;transform:rotate(-45deg)}
+.ht::before,.ht::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#ff5d8f}
+.ht::before{top:-10px;left:0}.ht::after{left:10px;top:0}
+@keyframes hf{from{transform:translateY(0);opacity:1}to{transform:translateY(-50px);opacity:0}}
+.sn{position:absolute;left:0;right:0;bottom:0;top:0;animation:sn 2s infinite ease-in-out}
+@keyframes sn{50%{transform:translateY(-8px)}}
+.sg{position:absolute;width:46px;height:46px;border-radius:50%;background:#3b7a3b;box-shadow:inset -6px -6px 0 #2c5a2c}
+.sh{position:absolute;left:190px;bottom:44px;width:70px;height:44px;border-radius:50% 60% 60% 50%;background:#3b7a3b}
+.sh::before{content:"";position:absolute;left:40px;top:10px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#111 0 2px,#ffe94a 3px)}
+.sh::after{content:"";position:absolute;left:62px;top:24px;width:26px;height:4px;background:#d22}
+.tq{position:absolute;width:14px;height:10px;border-radius:50%;background:#2c4a2f;animation:s2 1.6s infinite alternate}
+.tq::before{content:"";position:absolute;left:-10px;top:3px;width:12px;height:4px;background:#2c4a2f}
+@keyframes s2{to{transform:translateX(24px)}}
 </style></head><body><main>
-<h1>🐸 A ra clicker</h1>
+<h1><i class="ic i1"></i> A ra clicker</h1>
 <div class="stats"><div><b id="cl">0</b>clicks</div><div><b id="ps">0</b>por segundo</div><div><b id="mu">x1</b>multi</div></div>
 <div class="bar"><i id="pb"></i></div><small id="pt"></small>
 <div id="stage"></div>
-<nav><button id="t1" class="on">Tienda</button><button id="t2">Skins 🔒</button><button id="t3">🏆 Ranking</button></nav>
-<div id="shop"></div><div id="skins" style="display:none"></div><div id="rank" style="display:none"></div>
+<nav><button id="t1" class="on">Tienda</button><button id="t2">Skins (bloqueado)</button><button id="t3">Historia</button><button id="t4">Ranking</button></nav>
+<div id="shop"></div><div id="skins" style="display:none"></div><div id="hist" style="display:none"></div><div id="rank" style="display:none"></div>
 </main>
-<div id="ov"><div id="ct"></div><div id="sc"></div><div id="tx"></div><button id="nx"></button></div>
+<div id="ov"><div id="ct"></div><div id="sc"></div><div id="tx"></div><div id="opts"></div><button id="nx"></button></div>
 <script>
 var FR='<div class="bd"></div><div class="bl"></div><div class="hd"></div><div class="ey e1"></div><div class="ey e2"></div><div class="mt"></div><div class="th t1"></div><div class="th t2"></div><div class="ft f1"></div><div class="ft f2"></div><div class="fl l1"></div><div class="fl l2"></div>';
-var IT=[{n:"🪷 Nenúfar",c:15,p:1},{n:"🐸 Rana amiga",c:100,p:6},{n:"🌾 Juncos",c:1100,p:40},{n:"🌳 Laguna",c:12000,p:300}];
-var MS=[100,1000,10000];
-var CIN={100:{t:"Capítulo 1 · El renacuajo",s:[["🥚","Había una vez, en una charca olvidada, un huevo diminuto que nadie esperaba."],["🐟","De él nació un renacuajo curioso, que nadaba a todas partes sin saber adónde iba."],["🐸","Un día dio su primer salto fuera del agua. Y ya nunca pudo parar."]]},
-1000:{t:"Capítulo 2 · La charca despierta",s:[["🌧️","Llegó la lluvia, y la charca se llenó de vida."],["🪷","Los nenúfares florecieron y las moscas empezaron a zumbar a su alrededor."],["🐸🐸","Otras ranas oyeron sus croares y se acercaron, una a una. Ya no estaba solo."]]},
-10000:{t:"Capítulo 3 · La rana legendaria",s:[["🌙","Una noche, el viejo sapo del pantano le habló de la Laguna Dorada, escondida más allá de los juncos."],["✨","Dicen que solo llega quien salta diez mil veces sin rendirse."],["👑","Y la rana lo logró. Desde entonces cada salto vale el doble y la leyenda tiene pieles nuevas. FIN... por ahora."]]}};
-// Partida reiniciada: empieza desde cero y sustituye el guardado anterior.
-var S={clicks:0,coins:0,own:[0,0,0,0],big:false,skin:"n",seen:[]};
-try{localStorage.removeItem("raclicker")}catch(e){}
+var IT=[{n:'<i class="ic i0"></i> Nenúfar',c:15,p:1},{n:'<i class="ic i1"></i> Rana amiga',c:100,p:6},{n:'<i class="ic i2"></i> Juncos',c:1100,p:40},{n:'<i class="ic i3"></i> Laguna',c:12000,p:300}];
+var MS=[100,1000,10000,50000,100000];
+var S={clicks:0,coins:0,own:[0,0,0,0],big:false,skin:"n",seen:[],ch:[],ends:[]};
+try{var sv=JSON.parse(localStorage.getItem("raclicker"));if(sv){S=sv;S.seen=S.seen||[];S.ch=S.ch||[];S.ends=S.ends||[]}}catch(e){}
 var $=function(i){return document.getElementById(i)};
 $("stage").innerHTML='<div id="bk"></div><div class="fr" id="frog">'+FR+'</div>';
 /* sonido: croar sintetizado */
@@ -107,34 +154,99 @@ function drawBack(){var k=S.own.join();if(k===bkk)return;bkk=k;var h='',i,p=func
 for(i=0;i<Math.min(S.own[0],10);i++)h+='<div class="lp" style="left:'+p(i,5)+'%;bottom:'+(8+i%3*14)+'px"></div>';
 for(i=0;i<Math.min(S.own[1],8);i++)h+='<div class="fr bk" style="left:'+p(i,18)+'%;bottom:'+(30+i%3*12)+'px;transform:scale(.28);transform-origin:bottom left">'+FR+'</div>';
 for(i=0;i<Math.min(S.own[2],8);i++)h+='<div class="rd" style="left:'+p(i,50)+'%;bottom:'+(80+i%2*10)+'px"></div>';
-for(i=0;i<Math.min(S.own[3],4);i++)h+='<div class="tr" style="left:'+p(i,70)+'%;bottom:110px">🌳</div>';
+for(i=0;i<Math.min(S.own[3],4);i++)h+='<div class="tr" style="left:'+p(i,70)+'%;bottom:110px"></div>';
 $("bk").innerHTML=h}
 function render(){$("cl").textContent=fmt(S.clicks);$("ps").textContent=fmt(per());$("mu").textContent=S.big?"x2":"x1";
 var nx=MS.filter(function(m){return S.clicks<m})[0];
 $("pb").style.width=(nx?Math.min(100,S.clicks/nx*100):100)+"%";
 $("pt").textContent=(nx?"Próxima historia a los "+fmt(nx)+" clicks":"¡Has visto toda la historia!")+" · monedas: "+fmt(S.coins);
 $("frog").className="fr"+(S.skin=="p"?" pois":S.skin=="g"?" gold":"")+($("frog").classList.contains("hop")?" hop":"");
-$("t2").textContent=S.big?"Skins":"Skins 🔒";
+$("t2").textContent=S.big?"Skins":"Skins (bloqueado)";
 var h="";IT.forEach(function(it,i){h+='<div class="item"><span>'+it.n+' ×'+S.own[i]+'<br><small>+'+it.p+'/s · cuesta '+fmt(cost(i))+'</small></span><button data-i="'+i+'" '+(S.coins<cost(i)?"disabled":"")+'>Comprar</button></div>'});
 if(h!==window.shk){window.shk=h;$("shop").innerHTML=h}
-$("skins").innerHTML=[["n","🐸 Rana verde"],["p","🔵 Rana venenosa"],["g","🟡 Rana dorada"]].map(function(k){return '<div class="item"><span>'+k[1]+'</span><button data-k="'+k[0]+'" '+(S.skin==k[0]?"disabled":"")+'>'+(S.skin==k[0]?"Puesta":"Usar")+'</button></div>'}).join("");
+$("skins").innerHTML=[["n",'<i class="sw" style="background:#4caf50"></i>Rana verde'],["p",'<i class="sw" style="background:#2d6be0"></i>Rana venenosa'],["g",'<i class="sw" style="background:#e0b422"></i>Rana dorada']].map(function(k){return '<div class="item"><span>'+k[1]+'</span><button data-k="'+k[0]+'" '+(S.skin==k[0]?"disabled":"")+'>'+(S.skin==k[0]?"Puesta":"Usar")+'</button></div>'}).join("");
 drawBack();try{localStorage.setItem("raclicker",JSON.stringify(S))}catch(e){}}
 $("shop").onpointerdown=function(e){var i=e.target.dataset.i;if(i==null)return;i=+i;var c=cost(i);if(S.coins>=c){S.coins-=c;S.own[i]++;render()}};
 $("skins").onpointerdown=function(e){var k=e.target.dataset.k;if(k){S.skin=k;render()}};
-function tab(n){["shop","skins","rank"].forEach(function(id,i){$(id).style.display=i==n?"":"none";$("t"+(i+1)).className=i==n?"on":""});if(n==2){lbInit();renderRank()}}
+function tab(n){["shop","skins","hist","rank"].forEach(function(id,i){$(id).style.display=i==n?"":"none";$("t"+(i+1)).className=i==n?"on":""});if(n==2)renderHist();if(n==3){lbInit();renderRank()}}
 $("t1").onclick=function(){tab(0)};
 $("t2").onclick=function(){if(S.big)tab(1);else alert("Se desbloquea al llegar a 10.000 clicks")};
 $("t3").onclick=function(){tab(2)};
+$("t4").onclick=function(){tab(3)};
 setInterval(function(){var p=per();if(p>0){add(p/10);render()}},100);
 /* cinemáticas */
-var Q=[],playing=false,cur=0,idx=0,tm=null,full="";
+var SC=(function(){
+function F(sc,l,st,an){return '<div style="position:absolute;left:'+l+'px;bottom:0;transform:scale('+sc+');transform-origin:bottom left"><div class="fr" style="'+(st||'')+(an!=null?';animation:hop .9s infinite;animation-delay:'+an+'s':'')+'">'+FR+'</div></div>'}
+var SV='--fg:#8fb0c4;--bf:#e4eef4',GD='--fg:#e0b422;--bf:#fff1b0',GR='--fg:#7a8a7a;--bf:#c8d0c8',BR_='--fg:#7a5a3a;--bf:#d9c3a0';
+var dr='',i,sts='',srs='',tr='',sg='',un='',tq='';
+for(i=0;i<9;i++)dr+='<i class="dr" style="left:'+(60+i*17)+'px;animation-delay:'+(i%4*.22)+'s"></i>';
+for(i=0;i<14;i++)sts+='<i class="st" style="left:'+(i*43%250)+'px;top:'+(i*29%90)+'px;animation-delay:'+(i%5*.3)+'s"></i>';
+[[20,30,26],[205,20,34],[40,110,22],[215,100,28],[120,0,20]].forEach(function(s){srs+='<i class="sr" style="left:'+s[0]+'px;top:'+s[1]+'px;width:'+s[2]+'px;height:'+s[2]+'px"></i>'});
+for(i=0;i<6;i++)tr+='<i class="tt" style="left:'+(i*46-6)+'px;border-bottom-width:'+(80+i%3*22)+'px"></i>';
+for(i=0;i<5;i++)sg+='<i class="sg" style="left:'+(10+i*38)+'px;bottom:'+(24+(i%2)*20)+'px"></i>';
+for(i=0;i<5;i++)un+=F(.3,i*50,'',i*.2);
+for(i=0;i<4;i++)tq+='<i class="tq" style="left:'+(90+i*20)+'px;bottom:'+(8+i%2*12)+'px;animation-delay:'+(i*.3)+'s"></i>';
+var cd='<div class="cl d" style="left:50px;top:4px;width:90px;height:50px"></div><div class="cl d" style="left:100px;top:0;width:80px;height:60px"></div><div class="cl d" style="left:150px;top:12px;width:70px;height:44px"></div>';
+var hs='<div class="hw" style="left:120px;top:60px"><i class="ht"></i></div><div class="hw" style="left:100px;top:70px;animation-delay:.7s"><i class="ht"></i></div><div class="hw" style="left:140px;top:75px;animation-delay:1.3s"><i class="ht"></i></div>';
+return{
+egg:'<div class="wt"></div><div class="pad" style="left:85px;bottom:20px"></div><div class="egg"></div>',
+tad:'<div class="wt" style="height:130px"></div><div class="tp"></div>',
+frog:'<div class="wt"></div>'+F(.8,50,'',0),
+rain:'<div class="cl" style="left:50px;top:4px;width:90px;height:50px"></div><div class="cl" style="left:100px;top:0;width:80px;height:60px"></div><div class="cl" style="left:150px;top:12px;width:70px;height:44px"></div>'+dr+'<div class="wt"></div>',
+pads:'<div class="wt"></div><div class="pad" style="left:10px;bottom:30px"></div><div class="pad" style="left:90px;bottom:12px"></div><div class="pad" style="left:165px;bottom:34px"></div><i class="fw" style="left:70px;bottom:48px"></i><i class="fw" style="left:150px;bottom:30px"></i><i class="fy" style="left:60px;top:40px"></i><i class="fy" style="left:150px;top:60px;animation-delay:.6s"></i><i class="fy" style="left:200px;top:30px;animation-delay:1.1s"></i>',
+trio:'<div class="wt"></div>'+F(.45,0,'',0)+F(.45,85,'',.3)+F(.45,170,'',.6),
+moon:sts+'<div class="mo"></div>'+F(.6,20,BR_),
+star:'<div class="gl"></div>'+srs,
+crown:'<div class="gl"></div>'+srs+F(.6,70,GD,0)+'<div class="cw"></div>',
+forest:sts+tr+'<i class="ff" style="left:40px;top:60px"></i><i class="ff" style="left:200px;top:40px;animation-delay:.8s"></i><i class="ff" style="left:120px;top:90px;animation-delay:1.4s"></i>'+F(.4,105,'',0),
+storm:cd+dr+'<div class="bo"></div><div class="wt"></div>',
+mate:'<div class="wt"></div><div class="lg"></div>'+F(.55,15,SV)+F(.55,150,'',0),
+heart:'<div class="wt"></div>'+F(.55,25,SV)+F(.55,135,'')+hs,
+snake:'<div class="wt"></div><div class="sn">'+sg+'<i class="sh"></i></div>'+F(.35,0,'',0),
+sad:cd+dr+'<div class="wt"></div>'+F(.6,70,GR),
+heaven:sts+'<div class="gl" style="top:-10px"></div><i class="sr" style="left:110px;top:10px;width:44px;height:44px"></i><div class="wt"></div>'+F(.4,110,SV+';opacity:.55'),
+lonely:sts+'<div class="mo"></div><div class="wt"></div>'+F(.6,100,GD),
+family:'<div class="wt"></div>'+F(.5,10,'')+F(.5,150,SV)+tq,
+unity:'<div class="wt"></div>'+un};
+})();
+var CH={
+100:{t:"Capítulo 1 · El renacuajo",n:[["egg","Había una vez, en una charca olvidada, un huevo diminuto que nadie esperaba."],["tad","De él nació un renacuajo curioso, que nadaba a todas partes sin saber adónde iba."],["frog","Un día dio su primer salto fuera del agua. Y ya nunca pudo parar."]]},
+1000:{t:"Capítulo 2 · La charca despierta",n:[["rain","Llegó la lluvia, y la charca se llenó de vida."],["pads","Los nenúfares florecieron y las moscas empezaron a zumbar a su alrededor."],["trio","Otras ranas oyeron sus croares y se acercaron, una a una. Ya no estabas solo."]]},
+10000:{t:"Capítulo 3 · El viejo sapo",n:[["moon","Una noche, el viejo sapo del pantano te habló de la Laguna Dorada, escondida más allá del Bosque Sombrío."],["star","Dicen que quien bebe de sus aguas se convierte en leyenda. Pero el camino es largo y peligroso."],{d:"El sapo te mira fijamente. ¿Qué eliges?",o:[["Partir hacia el Bosque Sombrío","A1"],["Quedarte a proteger la charca","A2"]]},["star","¡El poder de la leyenda despierta! Cada salto vale ahora el doble y se desbloquean nuevas skins."]]},
+50000:{t:"Capítulo 4 · El Bosque Sombrío",n:[["forest","Tras días de camino, el Bosque Sombrío se abrió ante ti. Solo las luciérnagas te acompañaban.","A1"],["unity","Con tus amigas a tu lado, cruzaste el Bosque Sombrío sin miedo.","A2"],["storm","Entonces un rayo partió un árbol y oíste un croar débil entre las ramas."],["mate","Era una rana de ojos de plata, atrapada bajo un tronco. Te miró sin pedir nada."],{d:"El tiempo corre. ¿Qué haces?",o:[["Ayudarla a salir","B1"],["Seguir sin mirar atrás","B2"]]}]},
+100000:{t:"Capítulo 5 · La Laguna Dorada",n:[["snake","Al fin la viste: la Laguna Dorada. Pero la Gran Serpiente dormía enroscada en su orilla."],["snake","Abrió un ojo amarillo. Nadie había llegado tan lejos... y nadie había regresado."],{d:"La serpiente despierta. ¿Qué haces?",o:[["Enfrentarla con todas tus fuerzas","C1"],["Sacrificarte para abrir el paso","C2"],["Huir antes de que ataque","C3"],["Llamar a toda la charca","C4","A2"]]}]}};
+var BR={
+A1:[["forest","Saltaste entre árboles retorcidos mientras el sapo susurraba: «Que la luna te guíe»."],["storm","Una tormenta te sorprendió, pero no retrocediste. Estabas más cerca de la leyenda."]],
+A2:[["unity","Te quedaste. Las ranas de la charca te rodearon y juraron seguirte hasta el fin del mundo."],["pads","La charca prosperó, pero el sapo susurró: «La leyenda aún te espera»."]],
+B1:[["heart","Apartaste el tronco. Ella te sonrió y, desde ese día, ya no hubo un solo salto que dieras solo."]],
+B2:[["sad","Seguiste adelante. Tras de ti, el croar se apagó entre la lluvia, y algo dentro de ti también."]]};
+var EN={
+B1C1:[["crown","Juntos derrotasteis a la serpiente. Las aguas doradas os coronaron."],["family","Con el tiempo la laguna se llenó de renacuajos. Y nunca más estuvo vacía."],{e:"B1C1"}],
+B1C2:[["snake","Te interpusiste. «Corre», le dijiste. La serpiente cayó... y tú con ella."],["heaven","Ella cuida de la laguna y de vuestros renacuajos. Cada noche, una estrella nueva te mira desde el cielo."],{e:"B1C2"}],
+B1C3:[["pads","Huisteis juntos, lejos de la leyenda. Nunca bebisteis del agua dorada."],["family","Pero fuisteis felices en una charca pequeña, con dos nenúfares y mil croares."],{e:"B1C3"}],
+B2C1:[["crown","Venciste tú solo. La laguna te coronó rey de todas las ranas."],["lonely","Pero en tu trono dorado, el silencio pesa más que cualquier serpiente."],{e:"B2C1"}],
+B2C2:[["snake","Te lanzaste sin nadie que te viera. La serpiente cayó... y tú también."],["heaven","Nadie lloró tu final, pero la laguna brilla con tu nombre, aunque nadie lo recuerde."],{e:"B2C2"}],
+B2C3:[["sad","Huiste. La Laguna Dorada quedó atrás, y con ella tu única oportunidad."],["lonely","Viviste muchos años, pero cada noche mirabas la luna preguntándote qué habría pasado."],{e:"B2C3"}],
+C4:[["unity","Toda la charca acudió a tu llamada. Cientos de ranas rodearon a la serpiente."],["crown","Juntos la vencisteis. La Laguna Dorada pertenece ahora a todas."],["star","Dicen que así nació la mayor leyenda: la que nadie ganó solo."],{e:"C4"}]};
+var EI={B1C1:["Una familia legendaria","FELIZ · PAREJA"],B1C3:["Una vida sencilla","TRANQUILO · PAREJA"],C4:["La charca unida","ÉPICO · FELIZ"],B1C2:["La estrella de la laguna","TRISTE · MUERTE"],B2C2:["La leyenda sin nombre","TRISTE · MUERTE"],B2C1:["El rey solitario","AGRIDULCE · SOLEDAD"],B2C3:["El y si...","TRISTE · ARREPENTIMIENTO"]};
+var Q=[],playing=false,cur=0,NQ=[],tm=null,full="";
 function check(){MS.forEach(function(m){if(S.clicks>=m&&S.seen.indexOf(m)<0){S.seen.push(m);Q.push(m);if(m==10000)S.big=true}});if(!playing)nextCin()}
-function nextCin(){if(!Q.length){playing=false;return}playing=true;cur=Q.shift();idx=0;scene()}
-function scene(){var c=CIN[cur],s=c.s[idx],i=0;full=s[1];$("ct").textContent=c.t;var e=$("sc");e.textContent=s[0];e.style.animation="none";void e.offsetWidth;e.style.animation="";
-$("nx").textContent=idx<c.s.length-1?"Siguiente ▶":"¡A seguir saltando!";$("tx").textContent="";$("ov").className="on";clearInterval(tm);
-tm=setInterval(function(){i++;$("tx").textContent=full.slice(0,i);if(i>=full.length)clearInterval(tm)},28)}
-$("nx").onclick=function(){if($("tx").textContent.length<full.length){clearInterval(tm);$("tx").textContent=full;return}
-idx++;if(idx<CIN[cur].s.length)scene();else{clearInterval(tm);$("ov").className="";croak();render();nextCin()}};
+function nextCin(){if(!Q.length){playing=false;return}playing=true;cur=Q.shift();NQ=CH[cur].n.slice();step()}
+function say(t){full=t;var i=0;$("tx").textContent="";clearInterval(tm);tm=setInterval(function(){i++;$("tx").textContent=full.slice(0,i);if(i>=full.length)clearInterval(tm)},26)}
+function art(k){var e=$("sc");e.innerHTML=SC[k]||"";e.style.animation="none";void e.offsetWidth;e.style.animation=""}
+function step(){var nd=NQ.shift();while(nd&&nd.length==3&&S.ch.indexOf(nd[2])<0)nd=NQ.shift();
+$("ov").className="on";$("opts").style.display="none";$("nx").style.display="";
+if(!nd){$("ov").className="";croak();render();nextCin();return}
+$("ct").textContent=CH[cur].t;
+if(nd.d){$("nx").style.display="none";say(nd.d);var o=$("opts");o.innerHTML="";nd.o.forEach(function(x){if(x[2]&&S.ch.indexOf(x[2])<0)return;var b=document.createElement("button");b.textContent=x[0];b.onclick=function(){choose(x[1])};o.appendChild(b)});o.style.display="flex";return}
+if(nd.e){if(S.ends.indexOf(nd.e)<0)S.ends.push(nd.e);$("ct").textContent="FINAL · "+EI[nd.e][1];say(EI[nd.e][0]);$("nx").textContent="Continuar";return}
+art(nd[0]);say(nd[1]);$("nx").textContent=NQ.length?"Siguiente ▶":"¡A seguir saltando!"}
+function choose(id){S.ch.push(id);var c=id.charAt(0)=="C",k=id=="C4"?"C4":S.ch[1]+id,nn=c?(EN[k]||EN["B2"+id]):BR[id];NQ=nn.concat(NQ);step()}
+$("nx").onclick=function(){if($("tx").textContent.length<full.length){clearInterval(tm);$("tx").textContent=full;return}step()};
+$("hist").innerHTML='<div class="item"><span id="hc"></span><button id="hr">Rejugar desde el capítulo 3</button></div><div id="hl"></div>';
+function renderHist(){var ids=Object.keys(EI),h="";ids.forEach(function(k){var f=S.ends.indexOf(k)>=0;h+='<div class="item"><span>'+(f?EI[k][0]:"???")+'</span><small>'+(f?EI[k][1]:"final oculto")+'</small></div>'});$("hl").innerHTML=h;$("hc").textContent="Finales descubiertos: "+S.ends.length+"/"+ids.length;$("hr").disabled=S.clicks<10000}
+$("hr").onclick=function(){S.ch=[];S.seen=S.seen.filter(function(m){return m<10000});tab(0);check()};
+
 render();
 /* ===== CLASIFICACIÓN ===== */
 var LB={id:'',name:'',db:null,rows:[],err:0,last:-1,started:0};
@@ -152,8 +264,8 @@ function lbPush(f){if(!LB.name||!LB.db||!LB.user||LB.err)return;var c=Math.floor
 LB.db.collection("raClicker").doc(LB.id).set({name:LB.name,clicks:c,updated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){LB.err=1;renderRank()})}
 function renderRank(){var on=LB.db&&!LB.err,rows=on?LB.rows.slice():[],i,me=Math.floor(S.clicks);
 if(!on&&LB.name)rows=[{id:LB.id,name:LB.name,clicks:me}];
-$("rs").textContent=!LB.name?"Escribe tu nombre para entrar en la clasificación":on?(LB.user?"🌍 Clasificación online · tus clicks se guardan solos":"🔒 Inicia sesión en MIGUELASGO GAMES para que tus clicks entren en la clasificación"):"📴 Modo local: solo se ve tu puntuación (sin conexión al ranking online)";
-var box=$("rl");box.innerHTML="";var med=["🥇","🥈","🥉"],inTop=false;
+$("rs").textContent=!LB.name?"Escribe tu nombre para entrar en la clasificación":on?(LB.user?"Clasificación online · tus clicks se guardan solos":"Inicia sesión en MIGUELASGO GAMES para que tus clicks entren en la clasificación"):"Modo local: solo se ve tu puntuación (sin conexión al ranking online)";
+var box=$("rl");box.innerHTML="";var med=["1.","2.","3."],inTop=false;
 rows.forEach(function(r,k){var mine=r.id===LB.id;if(mine){inTop=true;if(on)r.clicks=Math.max(r.clicks,me)}var d=document.createElement("div");d.className="rw"+(mine?" me":"");var a=document.createElement("span"),b=document.createElement("b");a.textContent=(med[k]||(k+1)+".")+" "+r.name;b.textContent=fmt(r.clicks);d.appendChild(a);d.appendChild(b);box.appendChild(d)});
 if(on&&!inTop&&LB.name){var d=document.createElement("div");d.className="rw me";d.innerHTML="<span></span><b></b>";d.firstChild.textContent="Tú: "+LB.name;d.lastChild.textContent=fmt(me);box.appendChild(d)}
 if(!rows.length&&!LB.name){box.textContent=""}}
